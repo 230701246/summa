@@ -1,0 +1,591 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+#Read and Display Image
+
+img=cv2.imread("input.jpg",cv2.IMREAD_GRAYSCALE)
+print(img)
+plt.imshow(img)
+plt.axis("off")
+plt.show()
+
+# Display Image Attributes
+img=cv2.imread("input.jpg",cv2.IMREAD_GRAYSCALE)
+print("Shape of image (h,w): ",img.shape)
+print("Datatype of image: ",img.dtype)
+print("Size of image (in pixels): ",img.size)
+plt.imshow(img)
+plt.axis("off")
+plt.show()
+
+# Display Colour Attributes
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+print("Shape of image (h,w,channels): ",img.shape)
+print("Size of image (in pixels): ",img.size)
+plt.imshow(img)
+plt.axis("off")
+plt.show()
+
+# Read and Display Colour Image
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+plt.imshow(img)
+plt.axis("off")
+plt.show()
+
+#Reverse channel of image (BGR to RGB Manual Method)
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+reverse=img[:,:,::-1]
+plt.imshow(reverse)
+plt.axis("off")
+plt.show()
+
+#Splitting color channel of image
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+b, g, r= cv2.split(img)
+
+plt.figure(figsize=(15,5))
+plt.subplot(1,3,1)
+plt.imshow(r, cmap='gray')
+plt.title("Red Channel")
+plt.axis("off")
+
+plt.subplot(1,3,2)
+plt.imshow(g, cmap='gray')
+plt.title("Green Channel")
+plt.axis("off")
+
+plt.subplot(1,3,3)
+plt.imshow(b, cmap='gray')
+plt.title("Blue Channel")
+plt.axis("off")
+
+plt.show()
+
+#BGR to RGB Conversion
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+bgr=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+plt.imshow(bgr)
+plt.axis("off")
+plt.show()
+
+#BGR to HSV Conversion
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+hsv=cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+plt.imshow(hsv)
+plt.axis("off")
+plt.show()
+
+#BGR to Gray Conversion
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+gray=cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+plt.imshow(gray)
+plt.axis("off")
+plt.show()
+
+
+________________________________________________________
+
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+# Cropping image
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+img=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+crop=img[50:400, 100:600]
+plt.imshow(crop)
+plt.axis("off")
+plt.show()
+
+#Resize image
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+img=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+res=cv2.resize(img,(600,400))
+plt.imshow(res)
+plt.axis("off")
+plt.show()
+
+#Translation
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+img=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+rows, cols = img.shape[:2]
+M=np.float32([[1,0,30],
+             [0,1,20]])
+#tx - 30 ty - 20
+translate=cv2.warpAffine(img,M,(cols,rows))
+plt.imshow(translate)
+plt.axis("off")
+plt.show()
+
+#Rotation
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+img=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+rows, cols = img.shape[:2]
+center=(rows//2,cols//2)
+angle=45
+scale=1
+M=cv2.getRotationMatrix2D(center,angle,scale)
+rotate=cv2.warpAffine(img,M, (cols,rows))
+plt.imshow(rotate)
+plt.axis("off")
+plt.show()
+
+
+#Shearing
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+img=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+rows, cols = img.shape[:2]
+M=np.float32([[1,0.5,0],
+             [0,1,0]])
+#0.5 - Shearing factor
+translate=cv2.warpAffine(img,M,(int(1.5*cols),rows))
+plt.imshow(translate)
+plt.axis("off")
+plt.show()
+
+#Scaling (Resize image)
+img=cv2.imread("input.jpg",cv2.IMREAD_COLOR)
+img=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+res=cv2.resize(img,(1000,800))
+plt.imshow(res)
+plt.axis("off")
+plt.show()
+
+____________________________________________________________-
+
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+#Sobel Edge Detection
+img=cv2.imread("input.jpg",cv2.IMREAD_GRAYSCALE)
+sobelx=cv2.Sobel(img, cv2.CV_64F,1,0, ksize=3)
+sobely=cv2.Sobel(img,cv2.CV_64F,0,1,ksize=3)
+sobel=cv2.magnitude(sobelx,sobely)
+plt.imshow(sobel)
+plt.axis("off")
+plt.title("Sobel Edge Detection")
+plt.show()
+
+#Canny Edge Detection
+img=cv2.imread("input.jpg",cv2.IMREAD_GRAYSCALE)
+t1=100
+t2=200
+canny=cv2.Canny(img,t1,t2)
+plt.imshow(canny)
+plt.axis("off")
+plt.title("Canny Edge Detection")
+plt.show()
+
+#Hough Transform
+img=cv2.imread("image.jpg")
+img=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+canny=cv2.Canny(img,100,200)
+lines=cv2.HoughLinesP(canny,1,np.pi/180,100)
+
+for line in lines:
+    x1, y1, x2, y2 = line[0]
+    cv2.line(img, (x1, y1), (x2, y2), (0,255,0), 2)
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+plt.imshow(img_rgb)
+plt.axis("off")
+plt.title("Hough Lines")
+plt.show()
+
+#Harris Corner
+img= cv2.imread("image.jpg")
+gray=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+
+corners=cv2.cornerHarris(gray, 2, 3, 0.04)
+corners=cv2.dilate(corners,None)
+
+img[corners > 0.01 * corners.max()] = [0, 0, 255]
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+plt.imshow(img_rgb)
+plt.axis("off") 
+plt.show()
+
+______________________________________________________________
+
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+#camera calibration 
+img=cv2.imread("img1.jpg")
+gray=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+ret, corners=cv2.findChessboardCorners(gray,(6,7),None)
+cv2.drawChessboardCorners(img,(6,7),corners,ret)
+
+img=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+
+plt.imshow(img)
+plt.axis("off")
+plt.show()
+
+_____________________________________________________________
+#Histogram Equalization
+
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+img = cv2.imread("input.jpg", cv2.IMREAD_GRAYSCALE)
+
+equalized = cv2.equalizeHist(img)
+
+plt.figure(figsize=(12,8))
+
+# Original Image
+plt.subplot(2,2,1)
+plt.imshow(img, cmap='gray')
+plt.title("Original Image")
+plt.axis("off")
+
+# Equalized Image
+plt.subplot(2,2,2)
+plt.imshow(equalized, cmap='gray')
+plt.title("Equalized Image")
+plt.axis("off")
+
+# Original Histogram
+plt.subplot(2,2,3)
+plt.hist(img.ravel(), 256, [0,256])
+plt.title("Original Histogram")
+
+# Equalized Histogram
+plt.subplot(2,2,4)
+plt.hist(equalized.ravel(), 256, [0,256])
+plt.title("Equalized Histogram")
+
+plt.tight_layout()
+plt.show()
+
+_____________________________________________________________	
+== skin color detection / extraction in an image using OpenCV and the HSV color space.==
+
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+# Read image
+img = cv2.imread("input.jpg")
+
+# Check if image is loaded properly
+if img is None:
+    print("Error: Image not found!")
+    exit()
+
+# Convert BGR image to HSV
+hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+
+# Define HSV range for skin color
+lower = np.array([0, 20, 30], dtype=np.uint8)
+upper = np.array([20, 255, 255], dtype=np.uint8)
+
+# Create mask
+mask = cv2.inRange(hsv, lower, upper)
+
+# Create kernel for morphology operations
+kernel = np.ones((3, 3), np.uint8)
+
+# Remove noise
+mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+
+# Fill small holes
+mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+
+# Extract skin region
+skin = cv2.bitwise_and(img, img, mask=mask)
+
+# Convert images for matplotlib display
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+skin_rgb = cv2.cvtColor(skin, cv2.COLOR_BGR2RGB)
+
+# Display Original Image
+plt.figure(figsize=(12, 4))
+
+plt.subplot(1, 3, 1)
+plt.imshow(img_rgb)
+plt.title("Original Image")
+plt.axis("off")
+
+# Display Mask
+plt.subplot(1, 3, 2)
+plt.imshow(mask, cmap='gray')
+plt.title("Skin Mask")
+plt.axis("off")
+
+# Display Extracted Skin
+plt.subplot(1, 3, 3)
+plt.imshow(skin_rgb)
+plt.title("Extracted Skin")
+plt.axis("off")
+
+plt.tight_layout()
+plt.show()
+
+_______________________________________________________________
+
+==Perspective Transformation (also called Image Warping or Bird’s Eye View Transformation) using OpenCV.===
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+# Read image
+img = cv2.imread("image.jpg")
+
+# Check image loaded or not
+if img is None:
+    print("Error: Image not found!")
+    exit()
+
+# Convert BGR to RGB for matplotlib
+img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+# Source points (points from original image)
+src_points = np.float32([
+    [400, 300],   # Top-left
+    [700, 300],   # Top-right
+    [700, 700],   # Bottom-right
+    [400, 700]    # Bottom-left
+])
+
+# Width and height of output image
+width = 300
+height = 420
+
+# Destination points (rectangle shape)
+dst_points = np.float32([
+    [0, 0],
+    [width, 0],
+    [width, height],
+    [0, height]
+])
+
+# Compute perspective transformation matrix
+matrix = cv2.getPerspectiveTransform(src_points, dst_points)
+
+print("Estimated Perspective Transformation Matrix:")
+print(matrix)
+
+# Apply perspective warp
+warped = cv2.warpPerspective(img_rgb, matrix, (width, height))
+
+# Display images
+plt.figure(figsize=(10, 5))
+
+# Original image
+plt.subplot(1, 2, 1)
+plt.imshow(img_rgb)
+plt.title("Original Image")
+plt.axis("off")
+
+# Warped image
+plt.subplot(1, 2, 2)
+plt.imshow(warped)
+plt.title("Perspective Transformed Image")
+plt.axis("off")
+
+plt.tight_layout()
+plt.show()
+_______________________________________________________________
+
+Motion Detection / Background Subtraction in a video using OpenCV.
+
+import cv2
+
+# Load video
+cap = cv2.VideoCapture("video.mp4")
+
+# Check if video opened successfully
+if not cap.isOpened():
+    print("Error: Cannot open video.")
+    exit()
+
+# Create background subtractor
+fgbg = cv2.createBackgroundSubtractorMOG2()
+
+while True:
+
+    # Read frame
+    ret, frame = cap.read()
+
+    # Stop if video ends
+    if not ret:
+        break
+
+    # Apply background subtraction
+    mask = fgbg.apply(frame)
+
+    # Display original video
+    cv2.imshow("Original Video", frame)
+
+    # Display motion mask
+    cv2.imshow("Motion Detection", mask)
+
+    # Press q to exit
+    if cv2.waitKey(30) & 0xFF == ord('q'):
+        break
+
+# Release video object
+cap.release()
+
+# Close all windows
+cv2.destroyAllWindows()
+_______________________________________________________________
+
+==Object Detection using YOLOv8==
+
+import cv2
+from ultralytics import YOLO
+from PIL import Image
+
+# Load YOLOv8 model
+model = YOLO("yolov8n.pt")
+
+# Perform object detection
+results = model("yolo.png")
+
+# Draw bounding boxes on image
+output = results[0].plot()
+
+# Display output image
+Image.fromarray(output).show()
+
+# Print detected objects
+print("Detected Objects:\n")
+
+for box in results[0].boxes:
+
+    # Get class ID
+    class_id = int(box.cls[0])
+
+    # Get confidence score
+    confidence = float(box.conf[0])
+
+    # Get object name
+    object_name = results[0].names[class_id]
+
+    print("Object:", object_name)
+    print("Confidence:", round(confidence, 2))
+    print()
+
+___________________________________________________________
+
+Depth Estimation using Stereo Vision in OpenCV
+
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+# Read stereo images
+left = cv2.imread("left.jpg", cv2.IMREAD_GRAYSCALE)
+right = cv2.imread("right.jpg", cv2.IMREAD_GRAYSCALE)
+
+# Check images loaded
+if left is None or right is None:
+    print("Error: Images not found!")
+    exit()
+
+# Resize if sizes differ
+if left.shape != right.shape:
+    right = cv2.resize(right, (left.shape[1], left.shape[0]))
+
+# Create stereo block matcher
+stereo = cv2.StereoBM_create(
+    numDisparities=16,
+    blockSize=15
+)
+
+# Compute disparity map
+disparity = stereo.compute(left, right).astype(np.float32)
+
+# Normalize disparity for display
+disparity_display = cv2.normalize(
+    disparity,
+    None,
+    0,
+    255,
+    cv2.NORM_MINMAX
+)
+
+# Camera parameters
+baseline = 60          # distance between cameras
+focal_length = 400     # focal length
+
+# Avoid division by zero
+disparity[disparity == 0] = 0.1
+
+# Compute depth map
+depth = (focal_length * baseline) / disparity
+
+# Display disparity map
+plt.figure(figsize=(10, 5))
+
+plt.subplot(1, 2, 1)
+plt.imshow(disparity_display, cmap='gray')
+plt.title("Disparity Map")
+plt.axis("off")
+
+# Display depth map
+plt.subplot(1, 2, 2)
+plt.imshow(depth, cmap='plasma')
+plt.title("Depth Map")
+plt.axis("off")
+
+plt.tight_layout()
+plt.show()
+
+
+_____________________________________________________________
+Feature Detection and Feature Matching using the ORB algorithm in OpenCV.
+
+import numpy as np
+import matplotlib.pyplot as plt
+import cv2
+
+# Read images
+img1 = cv2.imread("left.jpg", cv2.IMREAD_GRAYSCALE)
+img2 = cv2.imread("right.jpg", cv2.IMREAD_GRAYSCALE)
+
+# Check images loaded
+if img1 is None or img2 is None:
+    print("Error: Images not found!")
+    exit()
+
+# Create ORB detector
+orb = cv2.ORB_create()
+
+# Detect keypoints and descriptors
+kp1, des1 = orb.detectAndCompute(img1, None)
+kp2, des2 = orb.detectAndCompute(img2, None)
+
+# Create brute force matcher
+bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+
+# Match descriptors
+matches = bf.match(des1, des2)
+
+# Sort matches by distance
+matches = sorted(matches, key=lambda x: x.distance)
+
+# Draw top matches
+result = cv2.drawMatches(
+    img1, kp1,
+    img2, kp2,
+    matches[:20],
+    None,
+    flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS
+)
+
+# Display result
+plt.figure(figsize=(12,6))
+plt.imshow(result, cmap='gray')
+plt.title("ORB Feature Matching")
+plt.axis("off")
+plt.show()
+
+
